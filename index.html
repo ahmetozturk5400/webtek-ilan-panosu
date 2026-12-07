@@ -22,7 +22,11 @@
 
   <main>
     <section id="ilanlar-bolumu">
-      <h2>Güncel İlanlar</h2>
+      <!-- Başlık ve Sayaç Yan Yana -->
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <h2>Güncel İlanlar</h2>
+        <span id="liste-sayisi" style="font-weight: bold; color: var(--ana);">Başvuracaklarım: 0</span>
+      </div>
       <!-- Filtreleme ve Arama Alanı -->
       <div style="margin-bottom: 20px;">
         <select id="alan">
