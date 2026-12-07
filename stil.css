@@ -73,3 +73,29 @@ input, select {
   border: 1px solid #ccc;
   border-radius: 4px;
 }
+/* --- ADIM 4: İlan Izgarası (Grid) Ayarları --- */
+
+#ilanlar {
+  display: grid;
+  gap: 20px;
+  list-style-type: none; /* Liste noktalarını gizler */
+  padding: 0;
+  
+  /* Telefonda varsayılan olarak alt alta tek sütun dizilir */
+  grid-template-columns: 1fr;
+}
+
+/* Kartların dış görünüşü */
+.kart {
+  background-color: var(--kart-arkaplan);
+  border: 1px solid #ddd;
+  padding: 15px;
+  border-radius: 8px;
+}
+
+/* Ekran 1200px ve daha geniş olduğunda kartları yan yana 2 sütun yapar */
+@media (min-width: 1200px) {
+  #ilanlar {
+    grid-template-columns: 1fr 1fr;
+  }
+}
