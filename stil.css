@@ -1,0 +1,75 @@
+:root {
+  /* Öğrenci numarandan (B251200017) gelen özel ton değeri */
+  --ton: 17;
+  --ana: hsl(var(--ton) 60% 35%);
+  
+  /* İsteğe bağlı ek renkler */
+  --arkaplan: #f5f5f5;
+  --metin: #333333;
+  --kart-arkaplan: #ffffff;
+}
+
+body {
+  background-color: var(--arkaplan);
+  color: var(--metin);
+  font-family: system-ui, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+header {
+  background-color: var(--kart-arkaplan);
+  padding: 20px;
+  text-align: center;
+  border-bottom: 3px solid var(--ana);
+}
+
+main {
+  max-width: 1200px;
+  margin: 30px auto;
+  padding: 0 20px;
+}
+
+/* Ödevin zorunlu tuttuğu "başlık, bağlantı ve butonlar" kuralı */
+h1, h2, h3 {
+  color: var(--ana);
+}
+
+a {
+  color: var(--ana);
+  text-decoration: none;
+  font-weight: bold;
+  margin: 0 15px;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+button {
+  background-color: var(--ana);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* Form alanları için ufak düzenlemeler */
+form div {
+  margin-bottom: 15px;
+}
+
+label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: 500;
+}
+
+input, select {
+  width: 100%;
+  max-width: 400px;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
