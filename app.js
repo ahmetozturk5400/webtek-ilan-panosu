@@ -62,5 +62,32 @@ async function baslat() {
     durum("hata", "İlanlar yüklenemedi: " + hata.message);
   }
 }
+// --- ADIM 6: Süzgeç ve Arama Fonksiyonu ---
+const alanSecimi = document.getElementById("alan");
+const aramaKutusu = document.getElementById("arama");
 
+function ilanlariSuz() {
+  const secilenAlan = alanSecimi.value;
+  const arananKelime = aramaKutusu.value.toLowerCase();
+
+  // filter metodu ile ilanları süzüyoruz
+  const suzulenIlanlar = ilanlar.filter(ilan => {
+    // 1. Alan seçimi boşsa veya ilanın alanıyla eşleşiyorsa true
+    const alanUygun = secilenAlan === "" || ilan.alan === secilenAlan;
+    
+    // 2. Arama kelimesi boşsa veya firma/pozisyon içinde geçiyorsa true
+    const aramaUygun = arananKelime === "" || 
+                       ilan.firma.toLowerCase().includes(arananKelime) || 
+                       ilan.pozisyon.toLowerCase().includes(arananKelime);
+    
+    return alanUygun && aramaUygun;
+  });
+
+  // Kalan ilanları ekrana çizdiriyoruz
+  ciz(suzulenIlanlar);
+}
+
+// Input veya select değiştiğinde süzme fonksiyonunu çalıştır
+alanSecimi.addEventListener("change", ilanlariSuz);
+aramaKutusu.addEventListener("input", ilanlariSuz);
 baslat();

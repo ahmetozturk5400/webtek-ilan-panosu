@@ -23,7 +23,18 @@
   <main>
     <section id="ilanlar-bolumu">
       <h2>Güncel İlanlar</h2>
-      <!-- JavaScript'in 5. adımda dolduracağı yerler -->
+      <!-- Filtreleme ve Arama Alanı -->
+      <div style="margin-bottom: 20px;">
+        <select id="alan">
+          <option value="">Tüm alanlar</option>
+          <option value="on-yuz">Ön Yüz</option>
+          <option value="arka-uc">Arka Uç</option>
+          <option value="veri">Veri</option>
+          <option value="sistem">Sistem</option>
+        </select>
+        
+        <input type="text" id="arama" placeholder="Firma ya da pozisyon ara...">
+      </div>
       <p id="durum" role="status"></p>
       <ul id="ilanlar">
         
